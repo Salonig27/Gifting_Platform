@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <link rel="stylesheet" href="style.css">
+        <title>Product List</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    </head>
+        <body>
+            <input type="checkbox" id="send-modal-toggle" class="send-modal-toggle-input">
+            <input type="checkbox" id="recipient-modal-toggle" class="recipient-modal-toggle-input">
+            <input type="checkbox" id="order-modal-toggle" class="order-modal-toggle-input">
+            <div class="main-dashboard" style="background-color: rgba(245, 245, 245, 1);">
+                <aside class="sidebar">
+                    <div class="sidebar-header">
+                        <div class="logo">
+                            <div class="logo-inner">
+                                <img src="/assets/Protocol Icon.svg">
+                                <span class="logo-text">BIRDBOX</span>
+                            </div>
+                                <button class="arrow-btn"><img src="/assets/Wrapper (1).svg"></button>
+                        </div>
+                            <div class="menu-list">
+                                <ul>
+                                    <li>
+                                        <img src="/assets/Vector.svg">
+                                        <span>Dashboard</span>
+                                    </li>
+                                        <p class="menu-title">ORDER</p>
+                                            <li>
+                                                <img src="/assets/ProductFilled.svg" style="color: black;">
+                                                <a href="/product-list.html" >Product List</a>
+                                            </li>
+                                            <li class="active">
+                                                <img src="/assets/TruckFilled.svg" style="color:rgba(165,102,255,1);">
+                                                <span style="font-weight:600; color:rgba(165,102,255,1);">Order List</span>
+                                            </li>
+                                        <p class="menu-title">SYSTEM</p>
+                                            <li>
+                                                <img src="/assets/BellFilled.svg">
+                                                <span>Notifications</span>
+                                            </li>
+                                            <li>
+                                                <img src="/assets/Dark Mode Icon.svg">
+                                                <span>Dark Mode</span>
+                                                <label class="switch">
+                                                    <input type="checkbox">
+                                                    <span class="slider round"></span>
+                                                </label>
+                                            </li>   
+                                </ul>
+                            </div>
+                    </div>
+                        <div class="user-profile">
+                            <div class="user-info">
+                                <img src="/assets/Avatar (1).svg">
+                                <div class="user-text">
+                                    <p>Mia Smith</p>
+                                    <span>Vendor</span>
+                                </div>
+                            </div>
+                            <div class="logout">
+                                <img src="/assets/ImportOutlined.svg">
+                                <span>Log Out</span>
+                            </div>
+                        </div>
+                </aside>
+                <div class="dashboard" style="background-color: rgba(245, 245, 245, 1);">
+                    <div class="send-main-content" style="background-color: rgba(245, 245, 245, 1);">
+                        <div class="send-header">
+                            <div class="send-heading-row">
+                                <h2>Send Item</h2>
+                                    <div class="send-right-head">  
+                                        <input class="send-search" type="text" placeholder="Search Items...">
+                                        <!-- <button class="sort-btn">Sort<img src="/assets/SwapOutlined.svg" style="width: 16px; height: 16px;"></button> -->
+                                        <div class="sort-dropdown">
+                                            <button class="sort-btn">Sort<img src="/assets/SwapOutlined.svg" style="width: 16px; height: 16px;"></button>
+                                            <div class="sort-options">
+                                                <p data-sort="name">Name (A-Z)</p>
+                                                <p data-sort="-name">Name (Z-A)</p>
+                                                <p data-sort="price">Price (Low-High)</p>
+                                                <p data-sort="-price">Price (High-Low)</p>
+                                            </div>
+                                        </div>
+                                    </div>                            
+                            </div>              
+                        </div>
+                        
+                        <div class="send-content">
+                            <div style="display: flex; flex-direction: row; gap: 20px;">
+                                <div class="item-filter">
+                                    <div class="filter-header">
+                                        <p>Filters</p>
+                                        <button class="clear-btn">Clear All</button>
+                                    </div>
+                                    <div style="display: flex; flex-direction: column; gap: 16px;">
+                                        <div class="category-list">
+                                            <details class="category-description">
+                                                <summary class="categories-summary">Categories</summary>
+                                                <p><input type="checkbox">Name</p>
+                                                <p><input type="checkbox">Name</p>
+                                                <p><input type="checkbox">Name</p>
+                                                <p><input type="checkbox">Name</p>
+                                                <p><input type="checkbox">Name</p>
+                                                <p><input type="checkbox">Name</p>
+                                                <p><input type="checkbox">Name</p>
+                                                <p><input type="checkbox">Name</p>
+                                            </details>
+                                            <p class="extra-line">+10 more</p>                                          
+                                        </div>
+                                        <div class="category-list">
+                                            <details class="category-description" style="border-bottom: 1px solid rgba(0, 0, 0, 0.06); border-top: 1px solid rgba(0, 0, 0, 0.06);
+                                                                                         height: 80px; padding: 10px;">
+                                                <summary class="categories-summary">Price Range</summary>
+                                                <div class="price-range-wrap">
+                                                    <input type="range" min="0" max="8000" value="5000" class="price-slider">
+                                                    <div class="price-labels">
+                                                        <span>$0</span>
+                                                        <span>$8,000</span>
+                                                    </div>
+                                                </div>
+                                            </details>
+                                        </div>                                   
+                                        <div class="category-list">
+                                            <details class="category-description">
+                                                <summary class="categories-summary">Vendors</summary>
+                                                <p><input type="checkbox"> Name</p>
+                                                <p><input type="checkbox"> Name</p>
+                                                <p><input type="checkbox"> Name</p>
+                                                <p><input type="checkbox"> Name</p>
+                                                <p><input type="checkbox"> Name</p>
+                                                <p><input type="checkbox"> Name</p>
+                                                <p><input type="checkbox"> Name</p>
+                                                <p><input type="checkbox"> Name</p>
+                                            </details>
+                                            <p class="extra-line">+10 more</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                    <div class="product-grid" id="send-product-list">
+                                        <!-- <div class="product-card">
+                                            <div class="product-img-wrap">
+                                                <img src="/assets/Container.svg" alt="Item">
+                                            </div>
+                                             
+                                            <div class="product-info">
+                                                <div class="dots">
+                                                    <img src="/assets/Rating.svg">
+                                                </div>
+                                                <div class="product-detail">
+                                                    <p class="product-name">Item Name</p>
+                                                    <p class="product-price">$23</p>
+                                                </div>
+                                                <div class="product-vendor-row">
+                                                    <span class="vendor-label">Vendor</span>
+                                                    <span class="vendor-name">Amazon</span>
+                                                </div>
+                                                <label for="send-modal-toggle" class="send-item-btn"><img src="/assets/SendOutlined.svg"> Send Item</label>
+                                            </div>
+                                        </div>
+
+                                        <div class="product-card">
+                                            <div class="product-img-wrap">
+                                                <img src="/assets/Container.svg" alt="Item">
+                                            </div>
+                                                                                           
+                                            <div class="product-info">
+                                                <div class="dots">
+                                                    <img src="/assets/Rating.svg">
+                                                </div>
+                                                <div class="product-detail">
+                                                    <p class="product-name">Item Name</p>
+                                                    <p class="product-price">$23</p>
+                                                </div>
+                                                <div class="product-vendor-row">
+                                                    <span class="vendor-label">Vendor</span>
+                                                    <span class="vendor-name">Amazon</span>
+                                                </div>
+                                                <label for="send-modal-toggle" class="send-item-btn"><img src="/assets/SendOutlined.svg"> Send Item</label>
+                                            </div>
+                                        </div>
+
+                                        <div class="product-card">
+                                            <div class="product-img-wrap">
+                                                <img src="/assets/Container.svg" alt="Item">
+                                            </div>                                           
+                                            <div class="product-info">
+                                                <div class="dots">
+                                                    <img src="/assets/Rating.svg">
+                                                </div>
+                                                <div class="product-detail">
+                                                    <p class="product-name">Item Name</p>
+                                                    <p class="product-price">$23</p>
+                                                </div>
+                                                <div class="product-vendor-row">
+                                                    <span class="vendor-label">Vendor</span>
+                                                    <span class="vendor-name">Amazon</span>
+                                                </div>
+                                                <label for="send-modal-toggle" class="send-item-btn"><img src="/assets/SendOutlined.svg"> Send Item</label>
+                                            </div>
+                                        </div>
+
+                                        <div class="product-card">
+                                            <div class="product-img-wrap">
+                                                <img src="/assets/Container.svg" alt="Item">
+                                            </div>
+                                                                                        
+                                            <div class="product-info">
+                                                <div class="dots">
+                                                    <img src="/assets/Rating.svg">
+                                                </div>
+                                                <div class="product-detail">
+                                                    <p class="product-name">Item Name</p>
+                                                    <p class="product-price">$23</p>
+                                                </div>
+                                                <div class="product-vendor-row">
+                                                    <span class="vendor-label">Vendor</span>
+                                                    <span class="vendor-name">Amazon</span>
+                                                </div>
+                                                <label for="send-modal-toggle" class="send-item-btn"><img src="/assets/SendOutlined.svg"> Send Item</label>
+                                            </div>
+                                        </div> -->
+                                    </div>                       
+                            </div>
+                        </div>
+                    </div>
+                
+                    <footer>
+                        <div class="footer-left">
+                            <span>@2025 Send365. All Right Reserved</span>
+                            <a href="#">Privacy Policy</a>
+                            <span  style="color: rgba(165, 102, 255, 1);">Version 2.8.1</span>
+                        </div>
+                        <button class="footer-right">
+                            <img src="/assets/Flag.svg">
+                            <span>English</span>
+                            <img src="/assets/DownOutlined.svg">
+                        </button>
+                    </footer>
+                </div>
+            </div>
+
+                <div class="send-modal-overlay" id="send-item-modal">
+                    <label for="send-modal-toggle" class="send-modal-backdrop"></label>
+                        <div class="send-modal-box">
+                            <div class="send-modal-header">
+                                <div class="send-modal-header-text">
+                                    <p class="send-modal-title">Item Details</p>
+                                        <p class="send-modal-subtitle">Review product information, pricing, and specifications and other details below.</p>
+                                </div>
+                                    <label for="send-modal-toggle" class="send-modal-close"><img src="/assets/Close.svg"></label>
+                            </div>
+                                <div class="send-modal-body">
+                                    <div class="send-modal-left">
+                                        <div class="send-modal-main-img">
+                                            <span><img src="/assets/Progress Bar.svg"></span>
+                                            <!-- <img src="/assets/Container.svg" alt="Item"> -->
+                                        </div>
+                                            <div class="send-modal-thumb-row">
+                                                <div class="send-modal-thumb"><img src="/assets/Container.svg" alt=""></div>
+                                                <div class="send-modal-thumb"><img src="/assets/Container.svg" alt=""></div>
+                                                <div class="send-modal-thumb"><img src="/assets/Container.svg" alt=""></div>
+                                            </div>
+                                                <div class="send-modal-vendor-info">
+                                                    <img src="/assets/Icon.svg" alt="">
+                                                        <div class="vendor-details">
+                                                            <span>Vendor Name</span>
+                                                            <p>AKA Vendor</p>
+                                                        </div>
+                                                </div>
+                                    </div>        
+                                    <div class="send-modal-right">
+                                        <div class="item-details">
+                                            <p class="send-modal-product-name">Item Name</p>
+                                            <p class="send-modal-product-price">$23</p>
+                                        </div>
+                                        <div class="desc-details">
+                                            <p class="send-modal-desc-title">Description</p>
+                                            <p class="send-modal-desc-text">Unleash urban energy with every step. These PUMA kicks fuse street-smart style with athletic performance, built for those who don't just walk, but move with purpose. Engineered with responsive cushioning, breathable mesh, and a grippy rubber sole, they're designed to go the distance. Unleash urban energy with every step. These PUMA kicks fuse street-smart style with athletic performance, built for those who don't just walk, but move with purpose. </p>
+                                        </div>    
+                                            <div class="send-modal-options" id="send-modal-options">
+                                                <p class="send-modal-options-title">Product Options Available</p>
+                                            </div>
+                                    </div>
+                                </div>
+                                <div class="send-modal-footer">
+                                    <label for="send-modal-toggle" class="send-modal-back-btn"><img src="/assets/ArrowLeftOutlined.svg"> Back</label>
+                                    <label for="recipient-modal-toggle" class="send-modal-send-btn">Send Item</label>
+                                </div>
+                        </div>
+                </div>
+
+                <div class="recipient-modal-overlay">
+                    <label for="recipient-modal-toggle" class="recipient-modal-backdrop"></label>
+                    <div class="recipient-modal">
+                        <div class="recipient-modal-header">
+                            <div style="display: flex;flex-direction: column; gap: 10px;">
+                                <h3 class="recipient-modal-title">Send Item</h3>
+                                <p class="recipient-modal-subtitle">Send a gift instantly to your recipient through fling out the details in the connect</p>
+                            </div>
+                            <label for="recipient-modal-toggle" class="recipient-modal-close"><img src="/assets/Vector1.svg"></label>
+                        </div>
+                        <div class="recipient-modal-body">
+                            <div class="recipient-modal-section-left">
+                                <h4 class="recipient-modal-section-title">Selected Item</h4>
+                                    <div class="form-product-card">
+                                        <div class="form-product-img-wrap">
+                                            <img src="/assets/Container.svg" alt="Item"> 
+                                        </div>
+                                        <div class="form-product-detail">
+                                            <p class="form-product-name">Item Name</p>
+                                            <p class="form-product-price">$23</p>
+                                        </div>
+                                    </div>
+                            </div>
+
+
+                            
+                            <div class="recipient-modal-section-right">
+                                <div class="recipient-section">
+                                    <h4 class="recipient-modal-section-title">Recipient Details</h4>
+                                        <form id="recipient-top-form">
+                                            <div class="recipient-form-group">
+                                                <label for="recipient-email" class="recipient-form-label">Recipient Email <span class="required">*</span></label>
+                                                <input type="email" id="recipient-email" class="recipient-form-input" placeholder="Enter email">
+                                                <span class="error" id="email-error"></span> 
+                                            </div>
+                                            <div class="recipient-form-group">
+                                                <label for="recipient-name" class="recipient-form-label">Recipient Name <span class="required">*</span></label>
+                                                <input type="text" id="recipient-name" class="recipient-form-input" placeholder="Enter Name">
+                                                <span class="error" id="name-error"></span>
+                                            </div>
+                                            <div class="recipient-form-group">
+                                                <label for="recipient-company" class="recipient-form-label">Recipient Company <span class="required">*</span></label>
+                                                <input type="text" id="recipient-company" class="recipient-form-input" placeholder="Company Name">
+                                                <span class="error" id="company-error"></span>
+                                            </div>
+                                        </form>
+                                </div>
+                                <div class="recipient-section">
+                                    <h4 class="recipient-modal-section-title">Address Details</h4>
+                                        <div class="address-form-row">
+                                        <div class="recipient-form-group">
+                                                <label for="address" class="recipient-form-label">Address Line 1 <span class="required">*</span></label>
+                                                <input type="text" id="address" class="recipient-form-input" placeholder="Enter Address" style="width: 210px;">
+                                                <span class="error" id="address-error"></span>
+                                            </div>
+                                            <div class="recipient-form-group">
+                                                <label for="extendedAddress" class="recipient-form-label">Address Line 2 </label>
+                                                <input type="text" id="extendedAddress" class="recipient-form-input" placeholder="Enter Address" style="width: 210px;">
+                                                <span class="error" id="address2-error"></span>
+                                            </div> 
+                                        </div>
+                                        <div class="address-form-row">
+                                        <div class="recipient-form-group">
+                                                <label for="recipient-country" class="recipient-form-label">Country <span class="required">*</span></label>
+                                                <input type="text" id="recipient-country" class="recipient-form-input" placeholder="Country Name" style="width: 210px;">
+                                                <span class="error" id="country-error"></span>
+                                            </div>
+                                            <div class="recipient-form-group">
+                                                <label for="recipient-zip" class="recipient-form-label">Zip Code <span class="required">*</span></label>
+                                                <input type="text" id="recipient-zip" class="recipient-form-input" placeholder="Enter Code" style="width: 210px;">
+                                                <span class="error" id="zip-error"></span>
+                                            </div> 
+                                        </div>
+                                        <div class="address-form-row">
+                                        <div class="recipient-form-group">
+                                                <label for="recipient-city" class="recipient-form-label">City <span class="required">*</span></label>
+                                                <input type="text" id="recipient-city" class="recipient-form-input" placeholder="City Name" style="width: 210px;">
+                                                <span class="error" id="city-error"></span>
+                                            </div>
+                                            <div class="recipient-form-group">
+                                                <label for="recipient-state" class="recipient-form-label">State <span class="required">*</span></label>
+                                                <input type="text" id="recipient-state" class="recipient-form-input" placeholder="State Name" style="width: 210px;">
+                                                <span class="error" id="state-error"></span>
+                                            </div> 
+                                        </div>                               
+                                </div>                      
+                            </div>                       
+                        </div>
+                        <div class="recipient-modal-footer">
+                            <label for="recipient-modal-toggle" class="recipient-modal-back-btn"><img src="/assets/ArrowLeftOutlined.svg"> Back</label>
+                            <!-- <label for="order-modal-toggle" class="recipient-modal-send-btn">Confirm Order</label> -->
+                            <button type="button" class="recipient-modal-send-btn">
+                                Confirm Order
+                            </button>
+                        </div>
+                    </div>
+                </div>
+           
+                                            
+                <div class="order-modal-overlay">
+                    <label for="order-modal-toggle" class="order-modal-backdrop"></label>  
+                        <div class="order-modal">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="0 0 72 72" fill="none">
+                                <path d="M36 4.5C18.6047 4.5 4.5 18.6047 4.5 36C4.5 53.3953 18.6047 67.5 36 67.5C53.3953 67.5 67.5 53.3953 67.5 36C67.5 18.6047 53.3953 4.5 36 4.5ZM49.6055 25.7133L34.7977 46.2445C34.5907 46.5334 34.3179 46.7688 34.0018 46.9312C33.6857 47.0935 33.3354 47.1782 32.9801 47.1782C32.6247 47.1782 32.2745 47.0935 31.9584 46.9312C31.6423 46.7688 31.3695 46.5334 31.1625 46.2445L22.3945 34.0945C22.1273 33.7219 22.3945 33.2016 22.8516 33.2016H26.1492C26.8664 33.2016 27.5484 33.5461 27.9703 34.1367L32.9766 41.0836L44.0297 25.7555C44.4516 25.1719 45.1266 24.8203 45.8508 24.8203H49.1484C49.6055 24.8203 49.8727 25.3406 49.6055 25.7133V25.7133Z" fill="#52C41A"/>
+                            </svg>
+                            <div class="success-text">
+                                <h4>Order sent Successfully</h4>
+                                <p>Your order has been successfully created</p>
+                            </div>
+                        </div>
+                </div>
+            <script type="module" src="/js/pages/send-item.js"></script>
+        </body>
+</html>
+

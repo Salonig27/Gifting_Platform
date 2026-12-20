@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <link rel="stylesheet" href="style.css">
+        <title>Product List</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <script type="text/javascript"
+        src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js">
+</script>
+    </head>
+    <body>
+        <input type="checkbox" id="modal-toggle" class="modal-toggle-input">
+        <input type="checkbox" id="added-modal-toggle" class="added-modal-toggle-input">
+            <div class="main-dashboard">
+                <aside class="sidebar">
+                    <div class="sidebar-header">
+                        <div class="logo">
+                            <div class="logo-inner">
+                                <img src="/assets/Protocol Icon.svg">
+                                <span class="logo-text">BIRDBOX</span>
+                            </div>
+                                <button class="arrow-btn"><img src="/assets/Wrapper (1).svg"></button>
+                        </div>
+                            <div class="menu-list">
+                                <ul>
+                                    <li>
+                                        <img src="/assets/Vector.svg">
+                                        <span>Dashboard</span>
+                                    </li>
+                                        <p class="menu-title">ORDER</p>
+                                            <li class="active">
+                                                <img src="/assets/ProductFilled.svg">
+                                                <span style="font-weight:600; color:rgba(165,102,255,1);">Product List</span>
+                                            </li>
+                                            <li>
+                                                <img src="/assets/TruckFilled.svg">
+                                                <a href="/send-item.html">Order List</a>
+                                            </li>
+                                        <p class="menu-title">SYSTEM</p>
+                                            <li>
+                                                <img src="/assets/BellFilled.svg">
+                                                <span>Notifications</span>
+                                            </li>
+                                            <li>
+                                                <img src="/assets/Dark Mode Icon.svg">
+                                                <span>Dark Mode</span>
+                                                <label class="switch">
+                                                    <input type="checkbox">
+                                                    <span class="slider round"></span>
+                                                </label>
+                                            </li>   
+                                </ul>
+                            </div>
+                    </div>
+                        <div class="user-profile">
+                            <div class="user-info">
+                                <img src="/assets/Avatar (1).svg">
+                                <div class="user-text">
+                                    <p>Mia Smith</p>
+                                    <span>Vendor</span>
+                                </div>
+                            </div>
+                            <div class="logout">
+                                <img src="/assets/ImportOutlined.svg">
+                                <span>Log Out</span>
+                            </div>
+                        </div>
+                </aside>
+                <div class="dashboard">
+                    <div class="main-content">
+                        <div class="header">
+                            <div class="heading-row">
+                                <h2>Product List</h2>
+                                <select id="category-filter" class="dropbtn" aria-label="Filter by category">
+                                    <option value="">All Categories</option>
+                                </select>
+                            </div>
+                                <div class="tabs">
+                                    <button class="tab-active">All <span>47</span></button>
+                                    <button class="tab">Active <span>14</span></button>
+                                    <button class="tab">Inactive <span>2</span></button>
+                                </div>
+                        </div>
+                        <div class="content">
+                            <div class="toolbar">
+                                <div class="toolbar-left">
+                                    <input class="search" type="text" placeholder="Search Product">
+                                    <button class="filter">
+                                        <img src="/assets/Content.svg" style="width: 32px; height: 32px;">
+                                    </button>
+                                    <div class="bulk-wrap">                       
+                                        <button class="bulk">
+                                            <img src="/assets/CheckOutlined.svg">Bulk Action
+                                        </button>  
+                                        <div class="bulk-dropdown">                              
+                                            <p class="bulk-menu-item" data-bulk="Active">Active</p>
+                                            <p class="bulk-menu-item" data-bulk="Inactive">Inactive</p>
+                                            <p class="bulk-menu-item" data-bulk="Delete">Delete</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="toolbar-right">
+                                    <div class="sort-dropdown">
+                                        <button class="sort-btn">Sort<img src="/assets/SwapOutlined.svg" style="width: 16px; height: 16px;"></button>
+                                        <div class="sort-options">
+                                            <p data-sort="name">Name (A-Z)</p>
+                                            <p data-sort="-name">Name (Z-A)</p>
+                                            <p data-sort="price">Price (Low-High)</p>
+                                            <p data-sort="-price">Price (High-Low)</p>
+                                        </div>
+                                    </div>
+                                    <button class="support-btn" id="support-btn"><img src="/assets/UserOutlined.svg" style="height: 16px; width: 16px;">Support</button>
+                                    <form id="support-form" class="supportForm">
+                                        <label for="support-name">Name:</label>
+                                        <input type="text" id="support-name" placeholder="Enter your name" name="name" required>
+                                        <!-- <label for="support-time">Time:</label> -->
+                                        <input type="hidden" id="support-time" placeholder="Enter time" name="time" >
+                                        <label for="support-msg">Message:</label>
+                                        <input type="text" id="support-msg" placeholder="Type your message here" name="message" required>
+                                        <label for="support-title">Title:</label>
+                                        <input type="text" id="support-title" placeholder="Type your title here" name="title">
+                                        <label for="support-email">Email:</label>
+                                        <input type="email" id="support-email" placeholder="Enter your email" name="email" required>
+                                        
+                                        <button type="submit" id="support-submitbtn">Send Email</button>
+                                    </form>
+                                    <label for="modal-toggle" class="add-btn">
+                                        <img src="/assets/PlusOutlined.svg" style="height: 16px; width: 16px;">Add Product
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="items">
+                                <ul class="product-list" id="product-list"></ul>
+                            </div>
+                            <div class="pagination-row">
+                                <div class="pagination"></div>
+                                <div class="pg-info">
+                                    Total 0 Products
+                                    <select class="pg-select">
+                                        <option value="8">8 / page</option>
+                                        <option value="16">16 / page</option>
+                                        <option value="32">32 / page</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                    <footer>
+                        <div class="footer-left">
+                            <span>@2025 Send365. All Right Reserved</span>
+                            <a href="#">Privacy Policy</a>
+                            <span  style="color: rgba(165, 102, 255, 1);">Version 2.8.1</span>
+                        </div>
+                        <button class="footer-right">
+                            <img src="/assets/Flag.svg">
+                            <span>English</span>
+                            <img src="/assets/DownOutlined.svg">
+                        </button>
+                    </footer>
+
+                </div>
+            </div>
+            <div class="modal-overlay">
+            <label for="modal-toggle" class="modal-backdrop"></label>
+            <div id="add-product-modal" class="modal">
+                <div class="modal-header">
+                    <div>
+                        <h3 class="modal-title">Add Product</h3>
+                        <p class="modal-subtitle">Provide product details, images, and pricing to make your Product available on the platform</p>
+                    </div>
+                    <label for="modal-toggle" class="modal-close"><img src="/assets/Vector1.svg"></label>
+                </div>
+                <div class="modal-body">
+                    <div class="modal-section">
+                        <h4 class="modal-section-title">General Information</h4>
+                        <div class="form-group">
+                            <label for="product-name" class="form-label">Name <span class="required">*</span></label>
+                            <input type="text" id="product-name" class="form-input" placeholder="Product Name">
+                            <span id="error1" class="error"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="product-desc" class="form-label">Description <span class="required">*</span></label>
+                            <textarea class="form-textarea" id="product-desc" placeholder="Add Description.........."></textarea>
+                            <span id="error2" class="error"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="product-category" class="form-label">Category <span class="required">*</span></label>
+                            <select id="product-category" class="form-select">
+                                <option value="">Select</option> 
+                                <!-- <option>Travel</option>
+                                <option>E-gifts</option>
+                                <option>Beauty</option> --> 
+                            </select>
+                            <span id="error3" class="error"></span>
+
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="product-time" class="form-label">Processing Time <span class="required">*</span></label>
+                                <input id="product-time" type="text" class="form-input" placeholder="Enter Time">
+                                <span id="error4" class="error"></span>
+                            </div>
+                            <div class="form-group">
+                                <label for="product-price" class="form-label">Price <span class="required">*</span></label>
+                                <input type="text" id="product-price" class="form-input" placeholder="$ Enter Price">
+                                <span id="error5" class="error"></span>
+                            </div>
+                        </div>
+                        <div id="option-groups-create-section" class="modal-section" style="margin-top: 16px;">
+                            <h4 class="modal-section-title">Product options</h4>
+                            <p class="modal-subtitle" style="margin-bottom: 8px;">Add option groups (e.g. colors, sizes). Optional.</p>
+                            <div id="option-groups-container"></div>
+                            <button type="button" id="add-option-group-btn" class="option-group-add-btn" style="margin-top: 8px;">Add option group</button>
+                            <span id="error-options" class="error"></span>
+                        </div>
+                        <div id="product-options-readonly-wrap" class="modal-section" style="display: none; margin-top: 16px;">
+                            <h4 class="modal-section-title">Product options</h4>
+                            <div id="product-options-readonly"></div>
+                        </div>
+                    </div>
+                    <div class="modal-section-right">
+                        <h4 class="modal-section-title">Product Media</h4>
+                        <div class="form-group">
+                            <label class="form-label">Product Photos <span class="required">*</span></label>
+                            <!-- <div class="upload-box">
+                                <img src="/assets/Vector3.svg">
+                                <input type="file" id="product-image" accept="image/*">
+                                <span class="error" id="image-error"></span>
+                                <p class="upload-text">Drop your Images, or <a class="upload-link">Click to Browse</a></p>
+                                <p class="upload-hint">1600 × 1200 (4:3) recommended, up to 10MB</p>
+                            </div> -->
+                            <div class="upload-box">
+                                <label for="product-image" class="upload-label">
+                                    <img class="dropBox" src="/assets/Vector3.svg">
+                                    <p class="upload-text">
+                                        Drop your Images, or 
+                                        <span class="upload-link">Click to Browse</span>
+                                    </p>
+                                    <p class="upload-hint">
+                                        1600 × 1200 (4:3) recommended, up to 10MB
+                                    </p>
+                                </label>
+                                <input type="file" id="product-image" accept="image/*">
+                                <span class="error" id="error6"></span>
+                                <img id="preview" style="width:100px; display:none; margin-top:10px;">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <label for="modal-toggle" class="modal-cancel-btn">Cancel</label>
+                    <button type="button" id="product-submit-btn" class="modal-add-btn">Add Product</button>
+                </div>
+            </div>
+            </div>
+                <div class="added-modal-overlay">
+                    <label for="added-modal-toggle" class="added-modal-backdrop"></label>  
+                        <div class="added-modal">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="0 0 72 72" fill="none">
+                                <path d="M36 4.5C18.6047 4.5 4.5 18.6047 4.5 36C4.5 53.3953 18.6047 67.5 36 67.5C53.3953 67.5 67.5 53.3953 67.5 36C67.5 18.6047 53.3953 4.5 36 4.5ZM49.6055 25.7133L34.7977 46.2445C34.5907 46.5334 34.3179 46.7688 34.0018 46.9312C33.6857 47.0935 33.3354 47.1782 32.9801 47.1782C32.6247 47.1782 32.2745 47.0935 31.9584 46.9312C31.6423 46.7688 31.3695 46.5334 31.1625 46.2445L22.3945 34.0945C22.1273 33.7219 22.3945 33.2016 22.8516 33.2016H26.1492C26.8664 33.2016 27.5484 33.5461 27.9703 34.1367L32.9766 41.0836L44.0297 25.7555C44.4516 25.1719 45.1266 24.8203 45.8508 24.8203H49.1484C49.6055 24.8203 49.8727 25.3406 49.6055 25.7133V25.7133Z" fill="#52C41A"/>
+                            </svg>
+                            <div class="success-text">
+                                <h4>Product added Successfully</h4>
+                                <p>Your request has been completed</p>
+                            </div>
+                        </div>
+                </div>
+
+        <script type="module" src="/js/pages/product-list.js"></script>
+    </body>
+</html>
+
